@@ -102,6 +102,7 @@ article:first-of-type {
     padding-bottom: 0;
     ul {
         list-style-position: inside;
+        padding-left: 12px;
     }
 }
 article::nth-of-type(2) {
