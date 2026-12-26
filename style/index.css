@@ -1,0 +1,134 @@
+@charset "UTF-8";
+
+:root {
+
+    /* Surface colors */
+    --backgroud-color: #573824;
+    --surface-color: #F0E8C2;
+
+    /* Text colors */
+    --text-color-primary: #291B1A;
+    --text-color-secondary: #573A37;
+    --text-color-on-bg: #F0E8C2;
+
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    font-family: "Alice", serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -10px;
+    z-index: -1;
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--backgroud-color) 80%, transparent),
+        color-mix(in srgb, var(--backgroud-color) 80%, transparent)
+    ), url(img/main-image.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+}
+main {
+    width: min(800px, calc(100% - 48px));
+    background-color: var(--surface-color);
+    margin: 24px auto;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color-secondary);
+   
+    h1 {
+        font-size: 40px;
+        line-height: 140%;
+        font-weight: 400;
+    }
+
+    h2 {
+        font-size: 24px;
+        line-height: 150%;
+        font-weight: 400;
+    }
+
+    p, li, footer p {
+        font-size: 16px;
+        line-height: 150%;
+        font-weight: 400;
+    }
+}
+
+header {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+
+    div:first-of-type {
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            border: solid 1.5px black;
+        }
+    }
+    div:nth-of-type(2) {
+        h1{
+            padding-top: 24px;
+        }
+        p:first-of-type {
+            padding-top: 4px;
+        }
+        p:nth-of-type(2) {
+            padding-top: 12px;
+        }
+    }
+}
+
+article {
+    padding: 24px;
+}
+article:first-of-type {
+    padding-top: 0;
+    padding-bottom: 0;
+    ul {
+        list-style-position: inside;
+    }
+}
+article::nth-of-type(2) {
+    p:first-of-type {
+        padding-top: 0;
+    }
+    p:nth-of-type(2) {
+        padding-top: 10px
+    }
+    p:nth-of-type(3) {
+        padding-top: 10px
+    }
+}
+
+footer {
+  padding: 0 0 24px;
+}
+footer p {
+    width: 240px;
+    height: 24px;
+    line-height: 24px;
+    padding-top: 0;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--text-color-on-bg);
+}
+footer img {
+    vertical-align: middle;
+}
+
